@@ -35,6 +35,7 @@ class Santri extends Model
         'tanggal_lahir_wali',
         'alamat_wali',
         'no_hp_wali',
+        'password'
     ];
 
     public function index()
@@ -52,8 +53,17 @@ class Santri extends Model
     protected static function boot()
     {
         parent::boot();
+        
+        static::creating(function ($santri) {
+        if (empty($santri->password)) {
+            $santri->password = $santri->no_kk;
+            }
+        });
 
         static::updating(function ($santri) {
+             if (empty($santri->password)) {
+                $santri->password = $santri->no_kk;
+                }
             if ($santri->isDirty('status_santri') && $santri->status_santri === 'alumni') {
                 // Salin data santri ke tabel alumni
                 DB::table('alumni')->insert([
@@ -72,6 +82,7 @@ class Santri extends Model
                     'alamat' => $santri->alamat,
                     'jenis_kelamin' => $santri->jenis_kelamin,
                     'status_santri' => 'alumni',
+                    'password' => $santri->password,
                     'created_at' => now(),
                     'updated_at' => now(),
                 ]);

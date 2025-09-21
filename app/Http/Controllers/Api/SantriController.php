@@ -11,7 +11,7 @@ class SantriController extends Controller
 
     public function index()
     {
-        return Santri::with(['rayon', 'kamar', 'lembaga', 'periode', 'tagihan'])->get();
+        return Santri::with(['rayon', 'kamar', 'lembaga', 'periode', 'tagihan', 'persentaseTagihan' ])->get();
     }
 
 
