@@ -50,17 +50,32 @@ class SantriSearchController extends Controller
         ]);
     }
 
-    // Menampilkan saldo santri
-    public function cekSaldo($nis)
-    {
-        $santri = Santri::where('nis', $nis)->firstOrFail();
+   public function cekSaldo($nis)
+{
+    $santri = Santri::where('nis', $nis)->firstOrFail();
 
-        // Ambil saldo dari tabel 'saldos' berdasarkan user_id santri
-        $saldo = DB::table('saldos')->where('user_id', $santri->user_id)->value('saldo');
+    // Koneksi ke database wali
+    $waliDB = DB::connection('wali');
 
-        return view('pages.cek_saldo', [
-            'santri' => $santri,
-            'saldo' => $saldo ?? 0,
-        ]);
-    }
+    // Hitung total masuk
+    $totalMasuk = $waliDB->table('transaksi')
+        ->where('santri_id', $santri->id)
+        ->where('tipe', 'masuk')
+        ->sum('jumlah');
+
+    // Hitung total keluar
+    $totalKeluar = $waliDB->table('transaksi')
+        ->where('santri_id', $santri->id)
+        ->where('tipe', 'keluar')
+        ->sum('jumlah');
+
+    $saldo = $totalMasuk - $totalKeluar;
+
+    return view('pages.cek_saldo', [
+        'santri' => $santri,
+        'saldo' => $saldo,
+    ]);
+}
+
+
 }

@@ -40,7 +40,7 @@ class TagihanController extends Controller
 
         // cek apakah jumlah_tagihan yang dikirim sama dengan jumlah di database
         if ($request->jumlah_tagihan == $jumlahSetelahPotongan) {
-            $tagihan->status = 'Lunas'; // contoh ubah ke "lunas"
+            $tagihan->status = 'Lunas'; 
             $tagihan->save();
 
             return response()->json([
