@@ -8,6 +8,7 @@ use App\Models\PersentaseTagihan;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\DB; // Tambahkan use DB
+use Illuminate\Support\Facades\Hash;
 
 class Santri extends Model
 {
@@ -56,7 +57,7 @@ class Santri extends Model
         
         static::creating(function ($santri) {
         if (empty($santri->password)) {
-            $santri->password = $santri->no_kk;
+            $santri->password = Hash::make($santri->no_kk);
             }
         });
 

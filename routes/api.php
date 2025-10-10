@@ -25,6 +25,8 @@ Route::apiResource('persentase-tagihan', PersentaseTagihanController::class);
 Route::apiResource('rayon', RayonController::class);
 Route::apiResource('tagihan', TagihanController::class);
 Route::apiResource('user', UserController::class);
+Route::post('/check-password', [SantriController::class, 'checkPassword']);
+Route::put('/update/santri/{santri}', [SantriController::class, 'update']);
 
 
 /*
